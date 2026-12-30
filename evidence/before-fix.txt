@@ -1,0 +1,73 @@
+=== 1. Đặt lịch - sai dạng (POST /api/bookings, body="{bad") ===
+Status: Không trả lời | Response: fetch failed
+Alive after: Không | ExitCode: 1
+Stderr:
+<anonymous_script>:1
+{bad
+ ^
+
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at Server.<anonymous> (file:///E:/BaiTap/AIDrivenSoftwareDevelopment/SS13/homework-session-13-bank/ex02/app/server/index.js:110:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+
+=== 2. Đặt lịch - để trống (POST /api/bookings, body="") ===
+Status: Không trả lời | Response: fetch failed
+Alive after: Không | ExitCode: 1
+Stderr:
+<anonymous_script>:1
+
+
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at Server.<anonymous> (file:///E:/BaiTap/AIDrivenSoftwareDevelopment/SS13/homework-session-13-bank/ex02/app/server/index.js:110:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+
+=== 3. Đặt lịch - null (POST /api/bookings, body="null") ===
+Status: Không trả lời | Response: fetch failed
+Alive after: Không | ExitCode: 1
+Stderr:
+file:///E:/BaiTap/AIDrivenSoftwareDevelopment/SS13/homework-session-13-bank/ex02/app/server/index.js:112
+      roomId,
+      ^
+
+TypeError: Cannot destructure property 'roomId' of 'body' as it is null.
+    at Server.<anonymous> (file:///E:/BaiTap/AIDrivenSoftwareDevelopment/SS13/homework-session-13-bank/ex02/app/server/index.js:112:7)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+
+=== 4. Đặt lịch - thiếu trường (POST /api/bookings, body="{}") ===
+Status: 400 | Response: {"error":"Thông tin chưa hợp lệ"}
+Alive after: Có | ExitCode: null
+
+=== 5. Hủy lịch - sai dạng (PATCH /api/bookings/1/cancel, body="{bad") ===
+Status: Không trả lời | Response: fetch failed
+Alive after: Không | ExitCode: 1
+Stderr:
+<anonymous_script>:1
+{bad
+ ^
+
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at Server.<anonymous> (file:///E:/BaiTap/AIDrivenSoftwareDevelopment/SS13/homework-session-13-bank/ex02/app/server/index.js:201:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+
+=== 6. Hủy lịch - null (PATCH /api/bookings/1/cancel, body="null") ===
+Status: 200 | Response: {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+Alive after: Có | ExitCode: null
+
+=== 7. Hủy lịch - để trống (PATCH /api/bookings/1/cancel, body="") ===
+Status: 200 | Response: {"ok":true,"id":1,"status":"cancelled","cancelledIds":[]}
+Alive after: Có | ExitCode: null
+
+=== 8. Hủy lịch - thiếu trường (PATCH /api/bookings/1/cancel, body="{}") ===
+Status: 200 | Response: {"ok":true,"id":1,"status":"cancelled","cancelledIds":[]}
+Alive after: Có | ExitCode: null

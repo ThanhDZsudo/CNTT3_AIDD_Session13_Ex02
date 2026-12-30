@@ -1,0 +1,31 @@
+=== 1. Đặt lịch - sai dạng (POST /api/bookings, body="{bad") ===
+Status: 400 | Response: {"error":"Dữ liệu JSON không hợp lệ"}
+Alive after: Có
+
+=== 2. Đặt lịch - để trống (POST /api/bookings, body="") ===
+Status: 400 | Response: {"error":"Dữ liệu không hợp lệ"}
+Alive after: Có
+
+=== 3. Đặt lịch - null (POST /api/bookings, body="null") ===
+Status: 400 | Response: {"error":"Dữ liệu không hợp lệ"}
+Alive after: Có
+
+=== 4. Đặt lịch - thiếu trường (POST /api/bookings, body="{}") ===
+Status: 400 | Response: {"error":"Thông tin chưa hợp lệ"}
+Alive after: Có
+
+=== 5. Hủy lịch - sai dạng (PATCH /api/bookings/1/cancel, body="{bad") ===
+Status: 400 | Response: {"error":"Dữ liệu JSON không hợp lệ"}
+Alive after: Có
+
+=== 6. Hủy lịch - null (PATCH /api/bookings/1/cancel, body="null") ===
+Status: 400 | Response: {"error":"Dữ liệu không hợp lệ"}
+Alive after: Có
+
+=== 7. Hủy lịch - để trống (PATCH /api/bookings/1/cancel, body="") ===
+Status: 200 | Response: {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+Alive after: Có
+
+=== 8. Hủy lịch - thiếu trường (PATCH /api/bookings/1/cancel, body="{}") ===
+Status: 200 | Response: {"ok":true,"id":1,"status":"cancelled","cancelledIds":[]}
+Alive after: Có
